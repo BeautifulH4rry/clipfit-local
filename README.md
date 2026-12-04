@@ -26,16 +26,19 @@ Both entries load the same app; the language comes from the URL path (`src/i18n.
 
 The production origin `https://clipfit-local.pages.dev` is hard-coded in `index.html`, `ja/index.html`, `public/robots.txt`, `public/sitemap.xml` and `SITE_URL` in `src/i18n.tsx`. Update all of them if you use a custom domain.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-Connect the GitHub repo in Cloudflare Pages:
+Cloudflare now creates new sites as Workers with static assets; `wrangler.jsonc` configures it (no Worker script, `dist/` served as-is).
 
-- Framework preset: **None** (or Vite)
+Git integration (Workers Builds), on the Worker named **`clipfit-local`**:
+
 - Build command: `npm run build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Node version: taken from `.node-version` (22)
 
-`public/_headers` sets caching only. COOP/COEP are deliberately absent. `public/404.html` makes unknown paths return a real 404.
+Or from your machine: `npx wrangler login` once, then `npm run deploy`.
+
+`public/_headers` sets caching only. COOP/COEP are deliberately absent. `public/404.html` + `not_found_handling: "404-page"` make unknown paths return a real 404, and `/ja` redirects to `/ja/`.
 
 ## Licenses
 

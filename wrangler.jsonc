@@ -1,0 +1,16 @@
+// Cloudflare Workers (static assets only — no Worker script).
+// Build: `npm run build`, deploy: `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clipfit-local",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a real 404 status (not the SPA page).
+    "not_found_handling": "404-page",
+    // "/ja" -> "/ja/", serves dist/ja/index.html.
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
