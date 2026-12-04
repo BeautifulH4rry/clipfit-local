@@ -164,7 +164,7 @@ const en = {
     ['Analytics', 'We do not run our own analytics or tracking scripts.'],
     [
       'Hosting and server logs',
-      'This site is hosted on Cloudflare Pages. Like any web host, Cloudflare may process technical data such as your IP address and browser type to deliver the site and protect it from abuse.',
+      'This site is hosted on Cloudflare (Cloudflare Workers). Like any web host, Cloudflare may process technical data such as your IP address and browser type to deliver the site and protect it from abuse.',
     ],
     [
       'Third-party resources',
@@ -365,7 +365,7 @@ const ja: Dict = {
     ['アクセス解析', '当サイト独自のアクセス解析やトラッキングは行っていません。'],
     [
       'ホスティングとサーバーログ',
-      '当サイトは Cloudflare Pages でホストされています。一般的なWebサーバーと同様に、Cloudflare はサイトの配信と不正アクセス対策のため、IPアドレスやブラウザの種類などの技術情報を処理することがあります。',
+      '当サイトは Cloudflare（Cloudflare Workers）でホストされています。一般的なWebサーバーと同様に、Cloudflare はサイトの配信と不正アクセス対策のため、IPアドレスやブラウザの種類などの技術情報を処理することがあります。',
     ],
     [
       '外部リソース',
@@ -407,7 +407,7 @@ const dicts: Record<Lang, Dict> = { en, ja };
 // The static <head> of each page (index.html, ja/index.html) carries the
 // matching title/description; we keep it in sync when switching in-app.
 
-export const SITE_URL = 'https://clipfit-local.pages.dev';
+export const SITE_URL = 'https://clipfit-local.veraluxapp.workers.dev';
 export const LANG_PATH: Record<Lang, string> = { en: '/', ja: '/ja/' };
 
 export function langFromPath(path: string): Lang {

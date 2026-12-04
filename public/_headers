@@ -1,4 +1,4 @@
-# Cloudflare Pages headers.
+# Cloudflare static-asset headers (Workers assets).
 # Intentionally NO Cross-Origin-Opener-Policy / Cross-Origin-Embedder-Policy:
 # the app does not need SharedArrayBuffer, which keeps AdSense & other embeds working.
 /*

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://clipfit-local.pages.dev/sitemap.xml
+Sitemap: https://clipfit-local.veraluxapp.workers.dev/sitemap.xml

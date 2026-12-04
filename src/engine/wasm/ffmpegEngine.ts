@@ -9,7 +9,7 @@ import type { EncodeSettings, EngineProgress } from '../types';
  *
  * The core (~31 MB wasm, GPL-2.0-or-later because it bundles x264) is NOT
  * bundled with the app: it is fetched from a CDN only when this fallback
- * actually runs. This also keeps every deployed file under Cloudflare Pages'
+ * actually runs. This also keeps every deployed file under Cloudflare's
  * 25 MiB per-file limit.
  */
 const CORE_VERSION = '0.12.10';

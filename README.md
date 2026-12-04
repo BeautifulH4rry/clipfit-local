@@ -24,7 +24,7 @@ npm run preview
 
 Both entries load the same app; the language comes from the URL path (`src/i18n.tsx`). The EN/JA switch is a real link, handled in-app with `history.pushState`, so a loaded video survives the switch. Each HTML file has its own title, description, OGP, JSON-LD and `hreflang` links.
 
-The production origin `https://clipfit-local.pages.dev` is hard-coded in `index.html`, `ja/index.html`, `public/robots.txt`, `public/sitemap.xml` and `SITE_URL` in `src/i18n.tsx`. Update all of them if you use a custom domain.
+The production origin `https://clipfit-local.veraluxapp.workers.dev` is hard-coded in `index.html`, `ja/index.html`, `public/robots.txt`, `public/sitemap.xml` and `SITE_URL` in `src/i18n.tsx`. Update all of them if you use a custom domain.
 
 ## Deploy (Cloudflare Workers, static assets)
 
@@ -44,4 +44,4 @@ Or from your machine: `npx wrangler login` once, then `npm run deploy`.
 
 Bundled code: React (MIT), mp4box.js (BSD-3-Clause), mp4-muxer (MIT), @ffmpeg/ffmpeg & @ffmpeg/util (MIT), Tailwind CSS (MIT).
 
-**Note:** `@ffmpeg/core` (the WASM binary, includes x264) is **GPL-2.0-or-later**. It is *not* bundled. The fallback engine fetches it at runtime from jsDelivr (`src/engine/wasm/ffmpegEngine.ts`). That also keeps every deployed file under Cloudflare Pages' 25 MiB limit.
+**Note:** `@ffmpeg/core` (the WASM binary, includes x264) is **GPL-2.0-or-later**. It is *not* bundled. The fallback engine fetches it at runtime from jsDelivr (`src/engine/wasm/ffmpegEngine.ts`). That also keeps every deployed file under Cloudflare's 25 MiB per-file asset limit.
